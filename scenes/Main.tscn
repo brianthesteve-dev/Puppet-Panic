@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfxdfsw1fvn4r"]
 
-[ext_resource type="PackedScene" uid="uid://dgpv8cs4i2t7y" path="res://Puppet.tscn" id="1_glv2v"]
-[ext_resource type="Script" uid="uid://cduq3ix4jdnuh" path="res://camera_follow.gd" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://cduq3ix4jdnuh" path="res://scripts/camera_follow.gd" id="1_rvslj"]
+[ext_resource type="PackedScene" uid="uid://dgpv8cs4i2t7y" path="res://scenes/Puppet.tscn" id="2_0bbpv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uu6xs"]
 friction = 0.8
@@ -24,7 +24,7 @@ sky = SubResource("Sky_xunm4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 15)
 visible = false
 current = true
-script = ExtResource("2_uu6xs")
+script = ExtResource("1_rvslj")
 distance = 5.0
 height = 6.0
 
@@ -36,7 +36,7 @@ physics_material_override = SubResource("PhysicsMaterial_uu6xs")
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -5, 0)
 shape = SubResource("BoxShape3D_jq75i")
 
-[node name="Puppet" parent="." unique_id=170388223 instance=ExtResource("1_glv2v")]
+[node name="Puppet" parent="." unique_id=170388223 instance=ExtResource("2_0bbpv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=412006891]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgpv8cs4i2t7y"]
 
-[ext_resource type="Script" uid="uid://brll1gpu4geof" path="res://puppet.gd" id="1_l310o"]
+[ext_resource type="Script" uid="uid://brll1gpu4geof" path="res://scripts/puppet.gd" id="1_l310o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xdmgy"]
 
