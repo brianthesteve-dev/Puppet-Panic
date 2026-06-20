@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://dgpv8cs4i2t7y"]
+
+[ext_resource type="Script" uid="uid://brll1gpu4geof" path="res://puppet.gd" id="1_l310o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xdmgy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wqjjv"]
+size = Vector3(1.2, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq75i"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_igoog"]
+radius = 0.45
+height = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1tsf"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_66esd"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 1.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xunm4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1g6ow"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 1.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u0jau"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7yx22"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 1.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_efpmc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y3ogg"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 1.4
+
+[node name="Puppet" type="Node3D" unique_id=170388223]
+script = ExtResource("1_l310o")
+
+[node name="Torso" type="RigidBody3D" parent="." unique_id=2049055578]
+mass = 12.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Torso" unique_id=1263556656]
+shape = SubResource("BoxShape3D_xdmgy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Torso/CollisionShape3D" unique_id=19437157]
+mesh = SubResource("BoxMesh_wqjjv")
+
+[node name="Head" type="RigidBody3D" parent="." unique_id=1969154758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025642395, 1.406822, 0)
+mass = 4.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head" unique_id=115032716]
+shape = SubResource("BoxShape3D_jq75i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=315999932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07479918, 0.03381598, -0.14824653)
+mesh = SubResource("SphereMesh_igoog")
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Head" unique_id=463751440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025642395, -1.406822, 0)
+node_a = NodePath("../../Torso")
+node_b = NodePath("..")
+
+[node name="RightLeg" type="RigidBody3D" parent="." unique_id=1948518864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6350287, -1.7284839, 0)
+mass = 4.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightLeg" unique_id=1344781909]
+shape = SubResource("BoxShape3D_u1tsf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightLeg" unique_id=1957638387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17109519, 0, -0.15347719)
+mesh = SubResource("CylinderMesh_66esd")
+
+[node name="Generic6DOFJoint3D5" type="Generic6DOFJoint3D" parent="RightLeg" unique_id=1591286700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6350287, 1.7284838, 0)
+node_a = NodePath("../../Torso")
+node_b = NodePath("..")
+
+[node name="LeftArm" type="RigidBody3D" parent="." unique_id=1565510261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0544195, 0, 0.12065959)
+mass = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftArm" unique_id=1871869138]
+shape = SubResource("BoxShape3D_xunm4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftArm" unique_id=2094072873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0647814, 0.20778656, -0.06254792)
+mesh = SubResource("CylinderMesh_1g6ow")
+
+[node name="Generic6DOFJoint3D2" type="Generic6DOFJoint3D" parent="LeftArm" unique_id=1870739968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0544195, 0, -0.12065959)
+node_a = NodePath("../../Torso")
+node_b = NodePath("..")
+
+[node name="RightArm" type="RigidBody3D" parent="." unique_id=2022457655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0333172, 0.19877243, 0)
+mass = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightArm" unique_id=1576235294]
+shape = SubResource("BoxShape3D_u0jau")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightArm" unique_id=1951977780]
+mesh = SubResource("CylinderMesh_7yx22")
+
+[node name="Generic6DOFJoint3D3" type="Generic6DOFJoint3D" parent="RightArm" unique_id=954860856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0333172, -0.19877243, 0)
+node_a = NodePath("../../Torso")
+node_b = NodePath("..")
+
+[node name="LeftLeg" type="RigidBody3D" parent="." unique_id=610126401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35505754, -1.709575, -0.061463594)
+mass = 4.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftLeg" unique_id=1759427316]
+shape = SubResource("BoxShape3D_efpmc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftLeg" unique_id=472109826]
+mesh = SubResource("CylinderMesh_y3ogg")
+
+[node name="Generic6DOFJoint3D4" type="Generic6DOFJoint3D" parent="LeftLeg" unique_id=893820410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35505754, 1.709575, 0.061463594)
+node_a = NodePath("../../Torso")
+node_b = NodePath("..")

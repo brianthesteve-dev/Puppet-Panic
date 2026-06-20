@@ -1,0 +1,54 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Puppet Panic"
+run/main_scene="uid://dfxdfsw1fvn4r"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+A={
+"deadzone": 0.2,
+"events": []
+}
+S={
+"deadzone": 0.2,
+"events": []
+}
+D={
+"deadzone": 0.2,
+"events": []
+}
+F={
+"deadzone": 0.2,
+"events": []
+}
+H={
+"deadzone": 0.2,
+"events": []
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=9.0
+3d/default_gravity_vector=Vector3(0, -8, 0)
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"

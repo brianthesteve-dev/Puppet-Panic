@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dfxdfsw1fvn4r"]
+
+[ext_resource type="PackedScene" uid="uid://dgpv8cs4i2t7y" path="res://Puppet.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://cduq3ix4jdnuh" path="res://camera_follow.gd" id="2_uu6xs"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uu6xs"]
+friction = 0.8
+bounce = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq75i"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u0jau"]
+
+[sub_resource type="Sky" id="Sky_xunm4"]
+sky_material = SubResource("ProceduralSkyMaterial_u0jau")
+
+[sub_resource type="Environment" id="Environment_jq75i"]
+background_mode = 2
+sky = SubResource("Sky_xunm4")
+
+[node name="Main" type="Node3D" unique_id=154860735]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=423597272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 15)
+visible = false
+current = true
+script = ExtResource("2_uu6xs")
+distance = 5.0
+height = 6.0
+
+[node name="Bed" type="StaticBody3D" parent="." unique_id=201714535]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_uu6xs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bed" unique_id=1224943939]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -5, 0)
+shape = SubResource("BoxShape3D_jq75i")
+
+[node name="Puppet" parent="." unique_id=170388223 instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=412006891]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=622684070]
+environment = SubResource("Environment_jq75i")
